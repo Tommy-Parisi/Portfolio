@@ -17,6 +17,8 @@ const gotGuessrImage         = "/assets/gotguessr.png";
 const fortyHandsImage        = "/assets/fourtyHandsImage.png";
 const gitLogoImage           = "/assets/Git-logo.svg.webp";
 const caseByCaseImage        = "/assets/caseByCaseImage.png";
+const yearthImage            = "/assets/yearth.png";
+const facelessChannelImage   = "/assets/YouWereThere.png";
 
 // ----------------------------- Types ---------------------------------------
 
@@ -42,6 +44,46 @@ type Project = {
 // ------------------------ Project Data -------------------------------------
 
 const PROJECTS: Project[] = [
+  {
+    id: "yearth",
+    title: "Yearth: Daily Historical Globe Game",
+    subtitle: "Svelte · TypeScript · Python · Cloudflare Workers",
+    description:
+      "A daily browser game where players name the year from a globe drawn as it looked on a secret date. Borders and country names come from a data pipeline built on open historical map data. It has a serverless backend for anonymous play statistics, and it's live at yearth.fun.",
+    highlights: [
+      "Built a Python data pipeline that turns OpenHistoricalMap, Wikidata and Natural Earth into dated globe snapshots, with simplification, cleanup and hand-written overrides for known data gaps",
+      "Tracked down and fixed data bugs found through player reports, including a dropped-polygon problem in the geometry cleanup step that erased Manchukuo from 1932–45 globes",
+      "Designed a deterministic puzzle scheduler and answer-sealing scheme so every player sees the same daily puzzle and answers can't be read from filenames or JSON at a glance",
+      "Wrote a pause-aware puzzle calendar so a 39-day hosting outage skipped no daily puzzles and kept every player's numbering consistent",
+      "Built a Cloudflare Worker and D1 backend for anonymous play statistics (no IDs, no cookies, validated against fixed allowed values, rate-limited), powering a \"you beat X% of players\" results chart",
+      "Improved crawlability and search presence with structured data, a data-sources and methodology page, and Search Console setup, and audited the public site and its database endpoint for security issues",
+    ],
+    tech: ["Svelte 5", "TypeScript", "Vite", "D3", "Python", "Mapshaper", "Cloudflare Workers", "D1", "GitHub Actions"],
+    image: yearthImage,
+    year: 2026,
+    complexity: 3,
+    links: [{ label: "Play", href: "https://yearth.fun" }],
+  },
+  {
+    id: "you-were-there-documentary-pipeline",
+    title: "Automated Faceless Documentary Pipeline",
+    subtitle: "Python · Claude · Gemini · Perplexity · Chatterbox TTS · FFmpeg",
+    description:
+      "An end-to-end pipeline that turns a single command into a researched, fact-checked, narrated and illustrated documentary video, plus vertical clips for TikTok. Each video retells a real disaster minute by minute in the second person, from the point of view of someone who did not know what was coming. Every stage is checkpointed, so a failed run resumes without repeating or re-paying for finished work.",
+    highlights: [
+      "Chains incident discovery, deep-dive research, premise writing, narration, scene generation, TTS, image generation and rendering into one resumable, checkpointed run",
+      "Fact-checks every premise with a Perplexity-backed verifier and deterministic pre-checks for invented numbers, quotes and personnel, then patches or discards rejected premises",
+      "Enforces a no-invented-dialogue rule in code: quotation marks are allowed only for verbatim quotes from a research-derived quote bank, and drafts that break the rule are re-drafted",
+      "Uses plain Python where prompts proved unreliable, including spoken-form clock times, leaked-label detection, incident de-duplication and an audio-integrity check on every render",
+      "Built an LLM-critic evaluation harness that scores generated scripts on plot, historical immersion and thematic resonance, with a prompt-refinement loop gated by a measured noise threshold",
+      "Runs self-hosted Chatterbox TTS on a GPU server with per-scene narrator delivery and Whisper word timing, with loudness mastering to -14 LUFS and 1080×1920 caption clips for short-form",
+    ],
+    tech: ["Python", "Claude API", "Gemini", "Perplexity API", "Chatterbox TTS", "faster-whisper", "FastAPI", "MoviePy", "FFmpeg"],
+    image: facelessChannelImage,
+    year: 2026,
+    complexity: 4,
+    links: [{ label: "YouTube", href: "https://www.youtube.com/@YouWereThereHistorical" }],
+  },
   {
     id: "security-exception-system",
     title: "Automated Security Exception Risk Assessment System",
